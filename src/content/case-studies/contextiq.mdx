@@ -1,0 +1,54 @@
+---
+title: ContextIQ — Context Before the Agent Answers
+summary: An ontology, a graph, and an eleven-stage assembly path so an agent receives a time-valid, cited package, or no package at all, rather than a passage treated as permission.
+pubDate: 2026-11-30
+order: 6
+role: Enterprise & AI Architect
+domain: Healthcare payer
+tags:
+  - Context Assembly
+  - Ontology
+  - Governance
+  - Citations
+metrics:
+  - value: "11"
+    label: Assembly stages
+  - value: "6"
+    label: Policies in the pack
+  - value: "90%"
+    label: Citation floor
+---
+
+import ContextIqDemo from '../../components/demos/ContextIqDemo';
+
+## Context
+
+An agent that receives a passage has not received context. A similarity score can find a chunk. It cannot say which member the chunk belongs to, which plan was in force that day, or whether the agent may see a diagnosis. The failure mode is handing the passage over and treating the gap as permission.
+
+The operating requirement is a package. It has a token budget, an as-of date, and a policy decision on every section. Every surviving item has a citation. A required section that is denied is not paraphrased into the answer. The agent receives no package, and the ledger still records the row.
+
+The full brief, including the architecture figure and the trade-offs, is the [ContextIQ showcase](/demos/contextiq). The sandbox below is the same assembly.
+
+## Architectural Approach
+
+Eleven stages, in order. Extract pulls intent and entities by rule. Align binds them onto Member, Claim, Provider, Plan, and PriorAuth. Traverse walks the instance graph within a hop limit. Retrieve scores evidence from a fixed table. Temporal keeps the facts that are valid on the as-of date. Episodic adds prior decisions for the same entities. Policy allows, redacts, or denies. Infer writes a small set of derived facts. Rerank drops duplicates and anything under the confidence floor. Budget trims the lowest-value remainder. Cite attaches a source to every item that remains.
+
+Three outcomes follow. Assembled means the package fits, every kept item is cited, and nothing required was denied. Trimmed means the budget or the floor dropped items, the warnings are on the row, and what remains is still usable. Withheld means a policy denied a required section, or citation coverage fell under 90 percent. The agent gets nothing. The ledger still has the row.
+
+The graph is walked before any chunk is scored. A passage that does not attach to the member, the claim, or the plan does not enter because it was nearby. A mid-year plan change is two facts. Only one of them is true on a given day.
+
+## Governance & Guardrails
+
+Diagnosis codes require `phi:read`. Without that scope the section is denied. The agent does not receive a redacted substitute presented as the answer. A policy override redacts. It does not grant the scope.
+
+Citation coverage under 90 percent withholds the package. The row remains. An answer with no source is a missing answer.
+
+Episodic memory can be left out. A claim can still assemble. It does so without the earlier review, and the omission is written down.
+
+## Try the assembly
+
+The pack is `payer-context@2.1.0`. Identifiers, scores, and token costs on this page are a public model of the mechanics, not a production benchmark and not a member.
+
+<div class="not-prose my-10">
+  <ContextIqDemo client:load />
+</div>
