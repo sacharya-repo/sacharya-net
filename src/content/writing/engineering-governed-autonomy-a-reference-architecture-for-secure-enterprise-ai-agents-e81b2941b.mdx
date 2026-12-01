@@ -365,21 +365,22 @@ The operation must pass through an enforcement point that applies the decision.
 
 Consider a benefits administration agent proposing an adjustment to a member record. The following illustrative JSON combines the proposed action with the authorization decision returned by a trusted policy service. Although the agent can propose the adjustment, the policy requires human approval before execution. The enforcement gateway must therefore block the transaction until a valid, action-specific approval is obtained and authorization is revalidated. The agent cannot override this decision through its reasoning or tool-selection logic.
 
-  
-{  
-  "agent": "benefits-agent",  
-  "principal": "authorized-user",  
-  "action": "adjust\_member\_benefits",  
-  "resource": "member-123",  
-  "context\_verified": true,  
-  "requested\_amount\_usd": 250,  
-  "policy\_decision": {  
-    "result": "REQUIRE\_APPROVAL",  
-    "policy\_id": "GAE-BENEFITS-001",  
-    "reason": "Member benefit adjustment requires approval"  
-  },  
-  "enforcement": "BLOCK\_UNTIL\_APPROVED"  
+```json
+{
+  "agent": "benefits-agent",
+  "principal": "authorized-user",
+  "action": "adjust_member_benefits",
+  "resource": "member-123",
+  "context_verified": true,
+  "requested_amount_usd": 250,
+  "policy_decision": {
+    "result": "REQUIRE_APPROVAL",
+    "policy_id": "GAE-BENEFITS-001",
+    "reason": "Member benefit adjustment requires approval"
+  },
+  "enforcement": "BLOCK_UNTIL_APPROVED"
 }
+```
 
 For example, an agent might request an update through a tool exposed by an orchestration framework.
 

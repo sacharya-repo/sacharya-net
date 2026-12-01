@@ -49,132 +49,147 @@ Steps
 
 Create the project, venv using uv
 
-uv init --python=3.12  
-uv venv  
+```bash
+uv init --python=3.12
+uv venv
 source .venv/bin/activate
+```
 
 This should initialize the project and create and activate Python virtual environment.
 
 Update the pyproject.toml (or use ‘uv add’ to install the relevant packages)
 
-\[project\]  
-name = "agentic-lpr"  
-version = "0.1.0"  
-description = "Add your description here"  
-readme = "README.md"  
-requires-python = "\>\=3.12"  
-dependencies = \[  
-    "arize-phoenix\>\=11.9.0",  
-    "beeai-framework\>\=0.1.31",  
-    "chromadb\>\=1.0.15",  
-    "langchain\>\=0.3.26",  
-    "langchain-community\>\=0.3.27",  
-    "langchain-core\>\=0.3.70",  
-    "langgraph\>\=0.5.4",  
-    "numpy\>\=2.3.1",  
-    "qdrant-client\>\=1.15.0",  
-    "streamlit\>\=1.47.0",  
-\]
+```toml
+[project]
+name = "agentic-lpr"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "arize-phoenix>=11.9.0",
+    "beeai-framework>=0.1.31",
+    "chromadb>=1.0.15",
+    "langchain>=0.3.26",
+    "langchain-community>=0.3.27",
+    "langchain-core>=0.3.70",
+    "langgraph>=0.5.4",
+    "numpy>=2.3.1",
+    "qdrant-client>=1.15.0",
+    "streamlit>=1.47.0",
+]
+```
 
 Pertinent packages are imported
 
-  
-from langgraph.graph import StateGraph  
-from langchain\_core.tools import tool  
-from langchain\_core.runnables import RunnableLambda  
-from langchain\_community.llms import Ollama  
-import numpy as np  
-from qdrant\_client import QdrantClient  
-from langchain.vectorstores.qdrant import Qdrant  
-from langchain.embeddings import FakeEmbeddings  
-from typing import TypedDict, Optional  
-from phoenix.otel import register  
-from openinference.instrumentation.langchain import LangChainInstrumentor  
-import uuid  
-from datetime import datetime,date  
+```python
+from langgraph.graph import StateGraph
+from langchain_core.tools import tool
+from langchain_core.runnables import RunnableLambda
+from langchain_community.llms import Ollama
+import numpy as np
+from qdrant_client import QdrantClient
+from langchain.vectorstores.qdrant import Qdrant
+from langchain.embeddings import FakeEmbeddings
+from typing import TypedDict, Optional
+from phoenix.otel import register
+from openinference.instrumentation.langchain import LangChainInstrumentor
+import uuid
+from datetime import datetime, date
 import streamlit as st
+```
 
 Register OpenTelemetry trace for Phoenix
 
-tracer\_provider = register()  
-LangChainInstrumentor().instrument(tracer\_provider=tracer\_provider)
+```python
+tracer_provider = register()
+LangChainInstrumentor().instrument(tracer_provider=tracer_provider)
+```
 
 Define a state schema for LangGraph
 
-class PatientState(TypedDict):  
-    patient\_id: str  
-    patient\_name: Optional\[str\]  
-    dob: Optional\[str\]  
-    data: Optional\[dict\]  
-    memory\_response: Optional\[str\]  
-    needs\_insight: Optional\[bool\]  
-    history: Optional\[dict\]  
-    summary: Optional\[str\]  
-    insight: Optional\[dict\]  
-    explanation: Optional\[str\]
+```python
+class PatientState(TypedDict):
+    patient_id: str
+    patient_name: Optional[str]
+    dob: Optional[str]
+    data: Optional[dict]
+    memory_response: Optional[str]
+    needs_insight: Optional[bool]
+    history: Optional[dict]
+    summary: Optional[str]
+    insight: Optional[dict]
+    explanation: Optional[str]
+```
 
 Setup and configure Qdrant
 
-qdrant\_client = QdrantClient(host="localhost", port=6333)  
-embedding\_function = FakeEmbeddings(size=384)  # Replace with real embedding in prod  
-collection\_name = "patient\_memory"  
-  
-try:  
-    qdrant\_client.create\_collection(collection\_name=collection\_name, vectors\_config={"size": 384, "distance": "Cosine"})  
-except Exception:  
-    pass  
-  
-collection = Qdrant(client=qdrant\_client, collection\_name=collection\_name, embeddings=embedding\_function)
+```python
+qdrant_client = QdrantClient(host="localhost", port=6333)
+embedding_function = FakeEmbeddings(size=384)  # Replace with real embedding in prod
+collection_name = "patient_memory"
+
+try:
+    qdrant_client.create_collection(collection_name=collection_name, vectors_config={"size": 384, "distance": "Cosine"})
+except Exception:
+    pass
+
+collection = Qdrant(client=qdrant_client, collection_name=collection_name, embeddings=embedding_function)
+```
 
 **Agent Definition**
 
 **Data Collector Agent** is defined as follows. Since this is a prototype we are using dummy data to simulate data collection scenario.
 
-@tool  
-def data\_collector(patient\_id: str, symptoms: list\[str\], report: Optional\[str\] = None) -\> dict:  
-    """Tool implementation for data\_collector."""  
-    return {  
-        "patient\_id": patient\_id,  
-        "lab\_results": {"A1C": 8.1},  
-        "visits": \["2023-08-01", "2023-11-01"\],  
-        "symptoms": symptoms,  
-        "report": report  
+```python
+@tool
+def data_collector(patient_id: str, symptoms: list[str], report: Optional[str] = None) -> dict:
+    """Tool implementation for data_collector."""
+    return {
+        "patient_id": patient_id,
+        "lab_results": {"A1C": 8.1},
+        "visits": ["2023-08-01", "2023-11-01"],
+        "symptoms": symptoms,
+        "report": report
     }
+```
 
 Next, Memory Manager Agent and other agents are defined
 
-@tool  
-def memory\_manager(data: dict) -\> str:  
-    """Tool implementation for memory\_manager."""  
-    embedding = np.random.rand(384).tolist()  # simulate embedding  
-    collection.add\_texts(  
-        texts=\[str(data)\],  
-        metadatas=\[{"patient\_id": data\["patient\_id"\], "timestamp": datetime.now().isoformat()}\],  
-        ids=\[str(uuid.uuid4())\]  # Ensure UUIDs are used as valid point IDs  
-    )  
-    memory\_store.append((data\["patient\_id"\], embedding))  
-    return "Memory updated"  
-  
-@tool  
-def clinical\_reasoner(patient\_id: str) -\> bool:  
-    """Tool implementation for clinical\_reasoner."""  
-    return True if patient\_id and len(memory\_store) \> 0 else False  
-  
-\# Fetch History  
-  
-@tool  
-def fetch\_history(patient\_id: str) -\> dict:  
-    """Tool implementation for fetch\_history."""  
-    query\_embedding = np.random.rand(384).tolist()  
-    results = collection.similarity\_search\_by\_vector(query\_embedding, k=3)  
-    previous\_visits = \[r.page\_content for r in results if r.metadata.get("patient\_id") == patient\_id\]  
-    if results:  
-        return {  
-            "memory\_embedding\_index": 0,  
-            "matched\_patient": results\[0\].metadata.get("patient\_id"),  
-            "previous\_notes": previous\_visits  
-        }  
+```python
+@tool
+def memory_manager(data: dict) -> str:
+    """Tool implementation for memory_manager."""
+    embedding = np.random.rand(384).tolist()  # simulate embedding
+    collection.add_texts(
+        texts=[str(data)],
+        metadatas=[{"patient_id": data["patient_id"], "timestamp": datetime.now().isoformat()}],
+        ids=[str(uuid.uuid4())]  # Ensure UUIDs are used as valid point IDs
+    )
+    memory_store.append((data["patient_id"], embedding))
+    return "Memory updated"
+
+@tool
+def clinical_reasoner(patient_id: str) -> bool:
+    """Tool implementation for clinical_reasoner."""
+    return True if patient_id and len(memory_store) > 0 else False
+
+# Fetch History
+
+@tool
+def fetch_history(patient_id: str) -> dict:
+    """Tool implementation for fetch_history."""
+    query_embedding = np.random.rand(384).tolist()
+    results = collection.similarity_search_by_vector(query_embedding, k=3)
+    previous_visits = [r.page_content for r in results if r.metadata.get("patient_id") == patient_id]
+    if results:
+        return {
+            "memory_embedding_index": 0,
+            "matched_patient": results[0].metadata.get("patient_id"),
+            "previous_notes": previous_visits
+        }
     return {}
+```
 
 Full code can be found from github [repo](https://github.com/sacharya-repo/agentic-lpr.git)  
 If everything is a success you should see streamlit screen like
