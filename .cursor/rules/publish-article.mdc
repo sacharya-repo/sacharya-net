@@ -1,0 +1,58 @@
+---
+description: Publish a writing MDX essay to production via validate, build, and git push
+globs: src/content/writing/**/*.{md,mdx}
+alwaysApply: false
+---
+
+# Publish a writing article
+
+Use this workflow when an essay in `src/content/writing/` is ready to go live on [sacharya.net](https://www.sacharya.net).
+
+## Frontmatter (required)
+
+Each essay must include a valid YAML frontmatter block:
+
+| Field | Notes |
+|-------|--------|
+| `title` | Article headline |
+| `date` | ISO date (`YYYY-MM-DD`) |
+| `summary` | One-line dek for listings and SEO |
+| `readTime` | e.g. `8 min read` |
+| `tags` | YAML list with at least one tag |
+
+Optional but recommended for synced or cross-posted pieces:
+
+- `externalUrl` — original Medium URL
+- `canonicalUrl` — `https://www.sacharya.net/writing/<slug>`
+
+Legacy aliases still validate for publish: `pubDate`, `description`, `readingTime`. Prefer the canonical field names for new essays.
+
+## Publish command
+
+From the repo root:
+
+```bash
+npm run publish:article -- src/content/writing/<slug>.mdx
+```
+
+Or pass the slug only:
+
+```bash
+npm run publish:article -- <slug>
+```
+
+The script will:
+
+1. Verify the file lives under `src/content/writing/`
+2. Validate frontmatter (`title`, `date`, `summary`, `readTime`, `tags`)
+3. Run `npm run build`
+4. `git add` the target file, `git commit`, and `git push origin main` (triggers Vercel deploy)
+
+For a local dry run without push: `SKIP_PUSH=1 npm run publish:article -- <slug>`
+
+## Agent checklist
+
+- Fix validation errors before running publish
+- Do not run publish unless the user asked to ship the article
+- Commit only the target essay path unless the user explicitly requests other files
+- After push, confirm the new route at `/writing/<slug>`
