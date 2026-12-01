@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContextIqDiagram from '../../components/diagrams/ContextIqDiagram';
+import ContextIqDemo from '../../components/demos/ContextIqDemo';
+
+const title = 'ContextIQ';
+const description =
+  'An interactive model of ContextIQ: ontology-driven context assembly with assembled, trimmed, and withheld outcomes, running entirely in the browser.';
+const canonical = 'https://www.sacharya.net/demos/contextiq';
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <article class="mx-auto max-w-6xl px-5 pt-16 pb-24 sm:px-6 md:pt-24">
+    <a
+      href="/demos"
+      class="font-mono text-[11px] tracking-[0.16em] text-neutral-500 uppercase hover:text-neutral-950 dark:hover:text-white"
+    >
+      Demos
+    </a>
+    <h1 class="mt-5 max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.04em] text-neutral-950 sm:text-5xl dark:text-white">
+      Context, assembled before the agent answers.
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
+      ContextIQ binds a query to an ontology, walks a graph, and only then hands an agent a package: time-valid facts, prior decisions, policy, and a citation on every item. This page runs the assembly half of that system on a synthetic payer pack. No API, no model call, no member identifier.
+    </p>
+    <dl class="mt-8 grid gap-4 border-t border-neutral-200 pt-6 sm:grid-cols-3 dark:border-neutral-800">
+      <div>
+        <dt class="font-mono text-[10px] tracking-[0.16em] text-neutral-500 uppercase">Domain</dt>
+        <dd class="mt-1 text-sm text-neutral-900 dark:text-neutral-100">Healthcare payer</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[10px] tracking-[0.16em] text-neutral-500 uppercase">Context pack</dt>
+        <dd class="mt-1 font-mono text-sm text-neutral-900 dark:text-neutral-100">payer-context@2.1.0</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[10px] tracking-[0.16em] text-neutral-500 uppercase">Runtime</dt>
+        <dd class="mt-1 text-sm text-neutral-900 dark:text-neutral-100">Browser, deterministic</dd>
+      </div>
+    </dl>
+
+    <section id="problem" class="mt-20 border-t border-neutral-200 pt-16 dark:border-neutral-800">
+      <p class="font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">01 — Problem & Constraints</p>
+      <h2 class="mt-3 max-w-xl text-3xl font-medium tracking-[-0.035em] text-neutral-950 dark:text-white">
+        Retrieval is not context.
+      </h2>
+      <div class="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p>
+          A similarity score can find a passage. It cannot say which member the passage belongs to, which plan was in force that day, or whether the agent is allowed to see a diagnosis. Those are separate facts. An agent that receives only the passage will treat the gap as permission.
+        </p>
+        <p>
+          The constraint is the package. It has a token budget, an as-of date, and a policy decision on every section. A required section that is denied does not get paraphrased into the answer. It does not get to answer without a citation.
+        </p>
+      </div>
+      <ol class="mt-10 grid gap-4 md:grid-cols-3">
+        <li class="rounded-2xl border border-neutral-200 bg-white/80 p-5 dark:border-neutral-800 dark:bg-neutral-950/60">
+          <p class="font-mono text-[11px] tracking-[0.16em] text-neutral-500 uppercase">Budget</p>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            The package has a token ceiling. What does not fit is dropped, lowest confidence first, and the drop is written down. The agent does not receive a silent truncation.
+          </p>
+        </li>
+        <li class="rounded-2xl border border-neutral-200 bg-white/80 p-5 dark:border-neutral-800 dark:bg-neutral-950/60">
+          <p class="font-mono text-[11px] tracking-[0.16em] text-neutral-500 uppercase">Time</p>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            A fact has <span class="font-mono text-[13px]">valid_from</span> and <span class="font-mono text-[13px]">valid_to</span>. The as-of date is a filter. A plan that starts in July is not the plan in March.
+          </p>
+        </li>
+        <li class="rounded-2xl border border-neutral-200 bg-white/80 p-5 dark:border-neutral-800 dark:bg-neutral-950/60">
+          <p class="font-mono text-[11px] tracking-[0.16em] text-neutral-500 uppercase">Governance</p>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            Policies allow, redact, or deny. Diagnosis codes without <span class="font-mono text-[13px]">phi:read</span> are a deny. The ledger still records the row.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="architecture" class="mt-20 border-t border-neutral-200 pt-16 dark:border-neutral-800">
+      <p class="font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">02 — System Architecture</p>
+      <h2 class="mt-3 max-w-xl text-3xl font-medium tracking-[-0.035em] text-neutral-950 dark:text-white">
+        Eleven stages, three outcomes.
+      </h2>
+      <p class="mt-6 max-w-3xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+        Upstream, ingestion and ontology mining fill the graph, the evidence table, and the policy pack. The path below is what happens once a query arrives. Each stage reports a count. The last stage will not emit an item it cannot cite.
+      </p>
+      <div class="mt-8">
+        <ContextIqDiagram />
+      </div>
+    </section>
+
+    <section id="sandbox" class="mt-20 border-t border-neutral-200 pt-16 dark:border-neutral-800">
+      <p class="font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">03 — Interactive Sandbox</p>
+      <h2 class="mt-3 max-w-xl text-3xl font-medium tracking-[-0.035em] text-neutral-950 dark:text-white">
+        Run the assembly.
+      </h2>
+      <p class="mt-6 mb-8 max-w-3xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+        Four queries, one context pack. Move the budget, the confidence floor, the as-of date, or the hop count and run again. Executive view states the outcome, who is accountable, and what the agent receives. Architect view shows the stage trace, the policy table, and the ledger. Narration reads that same run aloud, using the browser voice.
+      </p>
+      <ContextIqDemo client:load />
+    </section>
+
+    <section id="tradeoffs" class="mt-20 border-t border-neutral-200 pt-16 dark:border-neutral-800">
+      <p class="font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">04 — Architectural Trade-Offs & Metrics</p>
+      <h2 class="mt-3 max-w-xl text-3xl font-medium tracking-[-0.035em] text-neutral-950 dark:text-white">
+        What the pipeline costs, and what it buys.
+      </h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <div>
+          <h3 class="text-lg font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">The graph before the vector</h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            Neighbours are walked before any chunk is scored. A passage that does not attach to the member, the claim, or the plan does not enter the package because it was nearby in a table. The cost is a hop limit, and a refusal to treat similarity as identity.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">Time is a filter, not a field</h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            <span class="font-mono text-[13px]">valid_from</span> and <span class="font-mono text-[13px]">valid_to</span> remove facts. They are not metadata the agent is trusted to notice. A mid-year plan change is two facts. Only one of them is true on a given day.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">The budget is a decision</h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            Overflow is a trim, with the dropped ids on the ledger. It is not a longer prompt. The agent can see that the history was cut. It cannot see the items that did not fit, and it should not invent them.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">A citation or nothing</h3>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            Coverage under 90%, or a denied required section, withholds the package. The row remains. An answer with no source is not a degraded answer. It is a missing one.
+          </p>
+        </div>
+      </div>
+      <dl class="mt-10 grid gap-4 border-t border-neutral-200 pt-6 sm:grid-cols-4 dark:border-neutral-800">
+        <div>
+          <dt class="font-mono text-[10px] tracking-[0.16em] text-neutral-500 uppercase">Stages</dt>
+          <dd class="mt-2 text-2xl font-medium tracking-[-0.03em] text-neutral-950 dark:text-white">11</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] tracking-[0.16em] text-neutral-500 uppercase">Policies</dt>
+          <dd class="mt-2 text-2xl font-medium tracking-[-0.03em] text-neutral-950 dark:text-white">6</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] tracking-[0.16em] text-neutral-500 uppercase">Citation floor</dt>
+          <dd class="mt-2 text-2xl font-medium tracking-[-0.03em] text-neutral-950 dark:text-white">90%</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10px] tracking-[0.16em] text-neutral-500 uppercase">Network calls</dt>
+          <dd class="mt-2 text-2xl font-medium tracking-[-0.03em] text-neutral-950 dark:text-white">0</dd>
+        </div>
+      </dl>
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-neutral-500">
+        Figures describe the synthetic model on this page: payer-context@2.1.0, fictional identifiers, and a fixed similarity table. They are not a production benchmark. The running system stores the graph, temporal facts, and evidence behind the same eleven stages.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

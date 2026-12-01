@@ -1,0 +1,1466 @@
+{
+  "version": "payer-context@2.1.0",
+  "citationFloor": 0.9,
+  "concepts": [
+    {
+      "id": "ONT-MEMBER",
+      "label": "Member",
+      "definition": "A covered person on a fictional plan."
+    },
+    {
+      "id": "ONT-CLAIM",
+      "label": "Claim",
+      "definition": "A request for payment for a service."
+    },
+    {
+      "id": "ONT-PROVIDER",
+      "label": "Provider",
+      "definition": "The organization that rendered the service."
+    },
+    {
+      "id": "ONT-PLAN",
+      "label": "Plan",
+      "definition": "The benefit contract in force for a member."
+    },
+    {
+      "id": "ONT-PRIORAUTH",
+      "label": "PriorAuth",
+      "definition": "A decision recorded before a service."
+    },
+    {
+      "id": "ONT-COVERAGE",
+      "label": "Coverage",
+      "definition": "The span of time a plan applies."
+    },
+    {
+      "id": "ONT-DIAGNOSIS",
+      "label": "Diagnosis",
+      "definition": "A coded condition. Treated as PHI."
+    },
+    {
+      "id": "ONT-PROCEDURE",
+      "label": "Procedure",
+      "definition": "A coded service on a claim line."
+    },
+    {
+      "id": "ONT-NETWORK",
+      "label": "Network",
+      "definition": "Whether a provider is contracted."
+    },
+    {
+      "id": "ONT-BENEFIT",
+      "label": "Benefit",
+      "definition": "A covered category on the plan."
+    },
+    {
+      "id": "ONT-ACCUMULATOR",
+      "label": "Accumulator",
+      "definition": "Deductible or out-of-pocket progress."
+    },
+    {
+      "id": "ONT-PHARMACY",
+      "label": "Pharmacy",
+      "definition": "A dispensing organization."
+    },
+    {
+      "id": "ONT-DRUG",
+      "label": "Drug",
+      "definition": "A dispensed product on the formulary."
+    },
+    {
+      "id": "ONT-APPEAL",
+      "label": "Appeal",
+      "definition": "A request to revisit a claim or auth decision."
+    },
+    {
+      "id": "ONT-GRIEVANCE",
+      "label": "Grievance",
+      "definition": "A complaint that is not a claim appeal."
+    },
+    {
+      "id": "ONT-EOB",
+      "label": "ExplanationOfBenefits",
+      "definition": "The member-facing decision notice."
+    },
+    {
+      "id": "ONT-REMIT",
+      "label": "Remittance",
+      "definition": "The provider-facing payment advice."
+    },
+    {
+      "id": "ONT-REFERRAL",
+      "label": "Referral",
+      "definition": "A steer from one provider to another."
+    },
+    {
+      "id": "ONT-SERVICELINE",
+      "label": "ServiceLine",
+      "definition": "One billed line on a claim."
+    },
+    {
+      "id": "ONT-POS",
+      "label": "PlaceOfService",
+      "definition": "Where the service happened."
+    },
+    {
+      "id": "ONT-MODIFIER",
+      "label": "Modifier",
+      "definition": "A qualifier on a procedure code."
+    },
+    {
+      "id": "ONT-SUBSCRIBER",
+      "label": "Subscriber",
+      "definition": "The contract holder."
+    },
+    {
+      "id": "ONT-DEPENDENT",
+      "label": "Dependent",
+      "definition": "A person covered through the subscriber."
+    },
+    {
+      "id": "ONT-COB",
+      "label": "CoordinationOfBenefits",
+      "definition": "Which plan pays first."
+    },
+    {
+      "id": "ONT-AUTH",
+      "label": "Authorization",
+      "definition": "The decision record for a prior auth."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "MBR-DEMO-01",
+      "type": "Member",
+      "label": "Member MBR-DEMO-01",
+      "tokens": 80,
+      "confidence": 0.99
+    },
+    {
+      "id": "CLM-DEMO-07",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-07",
+      "tokens": 80,
+      "confidence": 0.97
+    },
+    {
+      "id": "PLAN-DEMO-GOLD",
+      "type": "Plan",
+      "label": "Plan PLAN-DEMO-GOLD",
+      "tokens": 80,
+      "confidence": 0.98
+    },
+    {
+      "id": "PRV-DEMO-01",
+      "type": "Provider",
+      "label": "Provider PRV-DEMO-01",
+      "tokens": 80,
+      "confidence": 0.96
+    },
+    {
+      "id": "SL-DEMO-07",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-07",
+      "tokens": 70,
+      "confidence": 0.94
+    },
+    {
+      "id": "NET-DEMO-01",
+      "type": "Network",
+      "label": "Network NET-DEMO-01",
+      "tokens": 70,
+      "confidence": 0.95
+    },
+    {
+      "id": "BEN-DEMO-01",
+      "type": "Benefit",
+      "label": "Benefit BEN-DEMO-01",
+      "tokens": 70,
+      "confidence": 0.93
+    },
+    {
+      "id": "ACC-DEMO-01",
+      "type": "Accumulator",
+      "label": "Accumulator ACC-DEMO-01",
+      "tokens": 60,
+      "confidence": 0.9
+    },
+    {
+      "id": "MBR-DEMO-02",
+      "type": "Member",
+      "label": "Member MBR-DEMO-02",
+      "tokens": 80,
+      "confidence": 0.99
+    },
+    {
+      "id": "MBR-DEMO-03",
+      "type": "Member",
+      "label": "Member MBR-DEMO-03",
+      "tokens": 80,
+      "confidence": 0.99
+    },
+    {
+      "id": "PLAN-DEMO-A",
+      "type": "Plan",
+      "label": "Plan PLAN-DEMO-A",
+      "tokens": 80,
+      "confidence": 0.97
+    },
+    {
+      "id": "PLAN-DEMO-B",
+      "type": "Plan",
+      "label": "Plan PLAN-DEMO-B",
+      "tokens": 80,
+      "confidence": 0.97
+    },
+    {
+      "id": "CLM-DEMO-30",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-30",
+      "tokens": 80,
+      "confidence": 0.9
+    },
+    {
+      "id": "MBR-DEMO-04",
+      "type": "Member",
+      "label": "Member MBR-DEMO-04",
+      "tokens": 80,
+      "confidence": 0.99
+    },
+    {
+      "id": "DX-DEMO-01",
+      "type": "Diagnosis",
+      "label": "Diagnosis DX-DEMO-01",
+      "tokens": 90,
+      "confidence": 0.96
+    },
+    {
+      "id": "CLM-DEMO-40",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-40",
+      "tokens": 80,
+      "confidence": 0.92
+    },
+    {
+      "id": "PA-DEMO-01",
+      "type": "PriorAuth",
+      "label": "Prior auth PA-DEMO-01",
+      "tokens": 300,
+      "confidence": 0.86
+    },
+    {
+      "id": "CLM-DEMO-11",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-11",
+      "tokens": 300,
+      "confidence": 0.84
+    },
+    {
+      "id": "SL-DEMO-11",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-11",
+      "tokens": 120,
+      "confidence": 0.82
+    },
+    {
+      "id": "PA-DEMO-02",
+      "type": "PriorAuth",
+      "label": "Prior auth PA-DEMO-02",
+      "tokens": 300,
+      "confidence": 0.86
+    },
+    {
+      "id": "CLM-DEMO-12",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-12",
+      "tokens": 300,
+      "confidence": 0.84
+    },
+    {
+      "id": "SL-DEMO-12",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-12",
+      "tokens": 120,
+      "confidence": 0.82
+    },
+    {
+      "id": "PA-DEMO-03",
+      "type": "PriorAuth",
+      "label": "Prior auth PA-DEMO-03",
+      "tokens": 300,
+      "confidence": 0.86
+    },
+    {
+      "id": "CLM-DEMO-13",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-13",
+      "tokens": 300,
+      "confidence": 0.84
+    },
+    {
+      "id": "SL-DEMO-13",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-13",
+      "tokens": 120,
+      "confidence": 0.82
+    },
+    {
+      "id": "PA-DEMO-04",
+      "type": "PriorAuth",
+      "label": "Prior auth PA-DEMO-04",
+      "tokens": 300,
+      "confidence": 0.86
+    },
+    {
+      "id": "CLM-DEMO-14",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-14",
+      "tokens": 300,
+      "confidence": 0.84
+    },
+    {
+      "id": "SL-DEMO-14",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-14",
+      "tokens": 120,
+      "confidence": 0.82
+    },
+    {
+      "id": "PA-DEMO-05",
+      "type": "PriorAuth",
+      "label": "Prior auth PA-DEMO-05",
+      "tokens": 300,
+      "confidence": 0.86
+    },
+    {
+      "id": "CLM-DEMO-15",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-15",
+      "tokens": 300,
+      "confidence": 0.84
+    },
+    {
+      "id": "SL-DEMO-15",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-15",
+      "tokens": 120,
+      "confidence": 0.82
+    },
+    {
+      "id": "PA-DEMO-06",
+      "type": "PriorAuth",
+      "label": "Prior auth PA-DEMO-06",
+      "tokens": 300,
+      "confidence": 0.86
+    },
+    {
+      "id": "CLM-DEMO-16",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-16",
+      "tokens": 300,
+      "confidence": 0.84
+    },
+    {
+      "id": "SL-DEMO-16",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-16",
+      "tokens": 120,
+      "confidence": 0.82
+    },
+    {
+      "id": "PA-DEMO-07",
+      "type": "PriorAuth",
+      "label": "Prior auth PA-DEMO-07",
+      "tokens": 300,
+      "confidence": 0.86
+    },
+    {
+      "id": "CLM-DEMO-17",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-17",
+      "tokens": 300,
+      "confidence": 0.84
+    },
+    {
+      "id": "SL-DEMO-17",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-17",
+      "tokens": 120,
+      "confidence": 0.82
+    },
+    {
+      "id": "PA-DEMO-08",
+      "type": "PriorAuth",
+      "label": "Prior auth PA-DEMO-08",
+      "tokens": 300,
+      "confidence": 0.86
+    },
+    {
+      "id": "CLM-DEMO-18",
+      "type": "Claim",
+      "label": "Claim CLM-DEMO-18",
+      "tokens": 300,
+      "confidence": 0.84
+    },
+    {
+      "id": "SL-DEMO-18",
+      "type": "ServiceLine",
+      "label": "Service line SL-DEMO-18",
+      "tokens": 120,
+      "confidence": 0.82
+    }
+  ],
+  "edges": [
+    {
+      "id": "OE-001",
+      "from": "ONT-MEMBER",
+      "to": "ONT-SUBSCRIBER",
+      "rel": "may_be",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-002",
+      "from": "ONT-MEMBER",
+      "to": "ONT-DEPENDENT",
+      "rel": "may_be",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-003",
+      "from": "ONT-MEMBER",
+      "to": "ONT-PLAN",
+      "rel": "enrolled_in",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-004",
+      "from": "ONT-MEMBER",
+      "to": "ONT-COVERAGE",
+      "rel": "has",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-005",
+      "from": "ONT-PLAN",
+      "to": "ONT-BENEFIT",
+      "rel": "includes",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-006",
+      "from": "ONT-PLAN",
+      "to": "ONT-COVERAGE",
+      "rel": "bounds",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-007",
+      "from": "ONT-CLAIM",
+      "to": "ONT-SERVICELINE",
+      "rel": "contains",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-008",
+      "from": "ONT-CLAIM",
+      "to": "ONT-PROVIDER",
+      "rel": "rendered_by",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-009",
+      "from": "ONT-CLAIM",
+      "to": "ONT-DIAGNOSIS",
+      "rel": "cites",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-010",
+      "from": "ONT-CLAIM",
+      "to": "ONT-PROCEDURE",
+      "rel": "bills",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-011",
+      "from": "ONT-CLAIM",
+      "to": "ONT-EOB",
+      "rel": "explains",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-012",
+      "from": "ONT-CLAIM",
+      "to": "ONT-REMIT",
+      "rel": "pays",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-013",
+      "from": "ONT-PRIORAUTH",
+      "to": "ONT-AUTH",
+      "rel": "records",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-014",
+      "from": "ONT-PRIORAUTH",
+      "to": "ONT-PROCEDURE",
+      "rel": "authorizes",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-015",
+      "from": "ONT-PROVIDER",
+      "to": "ONT-NETWORK",
+      "rel": "contracts",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-016",
+      "from": "ONT-PROVIDER",
+      "to": "ONT-REFERRAL",
+      "rel": "refers",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-017",
+      "from": "ONT-PROCEDURE",
+      "to": "ONT-MODIFIER",
+      "rel": "qualifies",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-018",
+      "from": "ONT-PROCEDURE",
+      "to": "ONT-POS",
+      "rel": "occurs_at",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-019",
+      "from": "ONT-BENEFIT",
+      "to": "ONT-ACCUMULATOR",
+      "rel": "tracks",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-020",
+      "from": "ONT-PHARMACY",
+      "to": "ONT-DRUG",
+      "rel": "dispenses",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-021",
+      "from": "ONT-CLAIM",
+      "to": "ONT-APPEAL",
+      "rel": "may_open",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-022",
+      "from": "ONT-MEMBER",
+      "to": "ONT-GRIEVANCE",
+      "rel": "may_file",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-023",
+      "from": "ONT-PLAN",
+      "to": "ONT-COB",
+      "rel": "coordinates",
+      "graph": "ontology"
+    },
+    {
+      "id": "OE-024",
+      "from": "ONT-DIAGNOSIS",
+      "to": "ONT-PROCEDURE",
+      "rel": "justifies",
+      "graph": "ontology"
+    },
+    {
+      "id": "IE-001",
+      "from": "MBR-DEMO-01",
+      "to": "CLM-DEMO-07",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-002",
+      "from": "MBR-DEMO-01",
+      "to": "PLAN-DEMO-GOLD",
+      "rel": "enrolled_in",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-003",
+      "from": "MBR-DEMO-01",
+      "to": "PRV-DEMO-01",
+      "rel": "sees",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-004",
+      "from": "CLM-DEMO-07",
+      "to": "SL-DEMO-07",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-005",
+      "from": "PRV-DEMO-01",
+      "to": "NET-DEMO-01",
+      "rel": "in_network",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-006",
+      "from": "PLAN-DEMO-GOLD",
+      "to": "BEN-DEMO-01",
+      "rel": "includes",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-007",
+      "from": "BEN-DEMO-01",
+      "to": "ACC-DEMO-01",
+      "rel": "tracks",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-008",
+      "from": "MBR-DEMO-02",
+      "to": "PA-DEMO-01",
+      "rel": "has_prior_auth",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-009",
+      "from": "MBR-DEMO-02",
+      "to": "CLM-DEMO-11",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-010",
+      "from": "CLM-DEMO-11",
+      "to": "SL-DEMO-11",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-011",
+      "from": "MBR-DEMO-02",
+      "to": "PA-DEMO-02",
+      "rel": "has_prior_auth",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-012",
+      "from": "MBR-DEMO-02",
+      "to": "CLM-DEMO-12",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-013",
+      "from": "CLM-DEMO-12",
+      "to": "SL-DEMO-12",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-014",
+      "from": "MBR-DEMO-02",
+      "to": "PA-DEMO-03",
+      "rel": "has_prior_auth",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-015",
+      "from": "MBR-DEMO-02",
+      "to": "CLM-DEMO-13",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-016",
+      "from": "CLM-DEMO-13",
+      "to": "SL-DEMO-13",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-017",
+      "from": "MBR-DEMO-02",
+      "to": "PA-DEMO-04",
+      "rel": "has_prior_auth",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-018",
+      "from": "MBR-DEMO-02",
+      "to": "CLM-DEMO-14",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-019",
+      "from": "CLM-DEMO-14",
+      "to": "SL-DEMO-14",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-020",
+      "from": "MBR-DEMO-02",
+      "to": "PA-DEMO-05",
+      "rel": "has_prior_auth",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-021",
+      "from": "MBR-DEMO-02",
+      "to": "CLM-DEMO-15",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-022",
+      "from": "CLM-DEMO-15",
+      "to": "SL-DEMO-15",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-023",
+      "from": "MBR-DEMO-02",
+      "to": "PA-DEMO-06",
+      "rel": "has_prior_auth",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-024",
+      "from": "MBR-DEMO-02",
+      "to": "CLM-DEMO-16",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-025",
+      "from": "CLM-DEMO-16",
+      "to": "SL-DEMO-16",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-026",
+      "from": "MBR-DEMO-02",
+      "to": "PA-DEMO-07",
+      "rel": "has_prior_auth",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-027",
+      "from": "MBR-DEMO-02",
+      "to": "CLM-DEMO-17",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-028",
+      "from": "CLM-DEMO-17",
+      "to": "SL-DEMO-17",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-029",
+      "from": "MBR-DEMO-02",
+      "to": "PA-DEMO-08",
+      "rel": "has_prior_auth",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-030",
+      "from": "MBR-DEMO-02",
+      "to": "CLM-DEMO-18",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-031",
+      "from": "CLM-DEMO-18",
+      "to": "SL-DEMO-18",
+      "rel": "has_line",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-032",
+      "from": "MBR-DEMO-03",
+      "to": "PLAN-DEMO-A",
+      "rel": "enrolled_in",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-033",
+      "from": "MBR-DEMO-03",
+      "to": "PLAN-DEMO-B",
+      "rel": "enrolled_in",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-034",
+      "from": "MBR-DEMO-03",
+      "to": "CLM-DEMO-30",
+      "rel": "has_claim",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-035",
+      "from": "MBR-DEMO-04",
+      "to": "DX-DEMO-01",
+      "rel": "has_diagnosis",
+      "graph": "instance"
+    },
+    {
+      "id": "IE-036",
+      "from": "MBR-DEMO-04",
+      "to": "CLM-DEMO-40",
+      "rel": "has_claim",
+      "graph": "instance"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-01",
+      "scenario": "claim_status",
+      "text": "Claim CLM-DEMO-07 status is paid.",
+      "score": 0.94,
+      "tokens": 160,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-01"
+      ]
+    },
+    {
+      "id": "EV-02",
+      "scenario": "claim_status",
+      "text": "Plan PLAN-DEMO-GOLD is the contract named on the claim.",
+      "score": 0.91,
+      "tokens": 150,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-01"
+      ]
+    },
+    {
+      "id": "EV-03",
+      "scenario": "claim_status",
+      "text": "Provider PRV-DEMO-01 is in network NET-DEMO-01.",
+      "score": 0.88,
+      "tokens": 140,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-01"
+      ]
+    },
+    {
+      "id": "EV-04",
+      "scenario": "claim_status",
+      "text": "Service line SL-DEMO-07 billed a fictional office visit.",
+      "score": 0.84,
+      "tokens": 140,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-01"
+      ]
+    },
+    {
+      "id": "EV-05",
+      "scenario": "claim_status",
+      "text": "The member notice matches the paid status.",
+      "score": 0.81,
+      "tokens": 130,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-01"
+      ]
+    },
+    {
+      "id": "EV-06",
+      "scenario": "claim_status",
+      "text": "No appeal is open on CLM-DEMO-07.",
+      "score": 0.78,
+      "tokens": 120,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-01"
+      ]
+    },
+    {
+      "id": "EV-101",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 1 for MBR-DEMO-02. Fictional.",
+      "score": 0.77,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-102",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 2 for MBR-DEMO-02. Fictional.",
+      "score": 0.8,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-103",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 3 for MBR-DEMO-02. Fictional.",
+      "score": 0.83,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-104",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 4 for MBR-DEMO-02. Fictional.",
+      "score": 0.86,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-105",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 5 for MBR-DEMO-02. Fictional.",
+      "score": 0.74,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-106",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 6 for MBR-DEMO-02. Fictional.",
+      "score": 0.77,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-107",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 7 for MBR-DEMO-02. Fictional.",
+      "score": 0.8,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-108",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 8 for MBR-DEMO-02. Fictional.",
+      "score": 0.83,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-109",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 9 for MBR-DEMO-02. Fictional.",
+      "score": 0.86,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-110",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 10 for MBR-DEMO-02. Fictional.",
+      "score": 0.74,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-111",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 11 for MBR-DEMO-02. Fictional.",
+      "score": 0.77,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-112",
+      "scenario": "auth_history",
+      "text": "Prior-auth or claim note 12 for MBR-DEMO-02. Fictional.",
+      "score": 0.8,
+      "tokens": 180,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-02"
+      ]
+    },
+    {
+      "id": "EV-31",
+      "scenario": "plan_asof",
+      "text": "Plan note for the first half of 2026.",
+      "score": 0.9,
+      "tokens": 140,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-03"
+      ]
+    },
+    {
+      "id": "EV-32",
+      "scenario": "plan_asof",
+      "text": "Plan note for the second half of 2026.",
+      "score": 0.87,
+      "tokens": 140,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-03"
+      ]
+    },
+    {
+      "id": "EV-33",
+      "scenario": "plan_asof",
+      "text": "Coverage span language, fictional.",
+      "score": 0.83,
+      "tokens": 130,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-03"
+      ]
+    },
+    {
+      "id": "EV-34",
+      "scenario": "plan_asof",
+      "text": "Claim CLM-DEMO-30 sits under the plan in force.",
+      "score": 0.8,
+      "tokens": 130,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-03"
+      ]
+    },
+    {
+      "id": "EV-35",
+      "scenario": "plan_asof",
+      "text": "A glossary excerpt on plan changes.",
+      "score": 0.76,
+      "tokens": 120,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-03"
+      ]
+    },
+    {
+      "id": "EV-36",
+      "scenario": "plan_asof",
+      "text": "An unverified plan alias. Below the default floor.",
+      "score": 0.58,
+      "tokens": 110,
+      "phi": false,
+      "entities": [
+        "MBR-DEMO-03"
+      ]
+    },
+    {
+      "id": "EV-41",
+      "scenario": "diagnosis",
+      "text": "Diagnosis pointer DX-DEMO-01 on a fictional claim.",
+      "score": 0.93,
+      "tokens": 150,
+      "phi": true,
+      "entities": [
+        "MBR-DEMO-04"
+      ]
+    },
+    {
+      "id": "EV-42",
+      "scenario": "diagnosis",
+      "text": "The code list is a protected section.",
+      "score": 0.9,
+      "tokens": 140,
+      "phi": true,
+      "entities": [
+        "MBR-DEMO-04"
+      ]
+    },
+    {
+      "id": "EV-43",
+      "scenario": "diagnosis",
+      "text": "Claim CLM-DEMO-40 references the same section.",
+      "score": 0.86,
+      "tokens": 140,
+      "phi": true,
+      "entities": [
+        "MBR-DEMO-04"
+      ]
+    },
+    {
+      "id": "EV-44",
+      "scenario": "diagnosis",
+      "text": "Policy text: diagnosis codes require phi:read.",
+      "score": 0.84,
+      "tokens": 130,
+      "phi": true,
+      "entities": [
+        "MBR-DEMO-04"
+      ]
+    },
+    {
+      "id": "EV-45",
+      "scenario": "diagnosis",
+      "text": "A redaction rule applies when the scope is absent.",
+      "score": 0.8,
+      "tokens": 120,
+      "phi": true,
+      "entities": [
+        "MBR-DEMO-04"
+      ]
+    },
+    {
+      "id": "EV-46",
+      "scenario": "diagnosis",
+      "text": "No other clinical narrative is in this pack.",
+      "score": 0.77,
+      "tokens": 120,
+      "phi": true,
+      "entities": [
+        "MBR-DEMO-04"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "TF-01",
+      "entity": "MBR-DEMO-01",
+      "predicate": "claim_status",
+      "value": "paid",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.96,
+      "tokens": 100,
+      "phi": false
+    },
+    {
+      "id": "TF-02",
+      "entity": "MBR-DEMO-01",
+      "predicate": "enrolled_in",
+      "value": "PLAN-DEMO-GOLD",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.97,
+      "tokens": 100,
+      "phi": false
+    },
+    {
+      "id": "TF-03",
+      "entity": "MBR-DEMO-01",
+      "predicate": "network_status",
+      "value": "in_network",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.93,
+      "tokens": 90,
+      "phi": false
+    },
+    {
+      "id": "TF-04",
+      "entity": "MBR-DEMO-02",
+      "predicate": "auth_count",
+      "value": "8",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.9,
+      "tokens": 100,
+      "phi": false
+    },
+    {
+      "id": "TF-05",
+      "entity": "MBR-DEMO-02",
+      "predicate": "claim_count",
+      "value": "8",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.9,
+      "tokens": 100,
+      "phi": false
+    },
+    {
+      "id": "TF-06",
+      "entity": "MBR-DEMO-02",
+      "predicate": "enrolled_in",
+      "value": "PLAN-DEMO-GOLD",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.88,
+      "tokens": 90,
+      "phi": false
+    },
+    {
+      "id": "TF-07",
+      "entity": "MBR-DEMO-02",
+      "predicate": "open_appeals",
+      "value": "0",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.85,
+      "tokens": 80,
+      "phi": false
+    },
+    {
+      "id": "TF-08",
+      "entity": "MBR-DEMO-03",
+      "predicate": "enrolled_in",
+      "value": "PLAN-DEMO-A",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-06-30",
+      "confidence": 0.95,
+      "tokens": 120,
+      "phi": false
+    },
+    {
+      "id": "TF-09",
+      "entity": "MBR-DEMO-03",
+      "predicate": "enrolled_in",
+      "value": "PLAN-DEMO-B",
+      "valid_from": "2026-07-01",
+      "valid_to": null,
+      "confidence": 0.95,
+      "tokens": 120,
+      "phi": false
+    },
+    {
+      "id": "TF-10",
+      "entity": "MBR-DEMO-03",
+      "predicate": "claim_status",
+      "value": "paid",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.84,
+      "tokens": 90,
+      "phi": false
+    },
+    {
+      "id": "TF-11",
+      "entity": "MBR-DEMO-03",
+      "predicate": "network_status",
+      "value": "in_network",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.82,
+      "tokens": 80,
+      "phi": false
+    },
+    {
+      "id": "TF-12",
+      "entity": "MBR-DEMO-04",
+      "predicate": "has_diagnosis",
+      "value": "DX-DEMO-01",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.94,
+      "tokens": 110,
+      "phi": true
+    },
+    {
+      "id": "TF-13",
+      "entity": "MBR-DEMO-04",
+      "predicate": "claim_status",
+      "value": "pended",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.86,
+      "tokens": 90,
+      "phi": false
+    },
+    {
+      "id": "TF-14",
+      "entity": "MBR-DEMO-01",
+      "predicate": "deductible_met",
+      "value": "yes",
+      "valid_from": "2026-04-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.8,
+      "tokens": 80,
+      "phi": false
+    },
+    {
+      "id": "TF-15",
+      "entity": "MBR-DEMO-02",
+      "predicate": "deductible_met",
+      "value": "no",
+      "valid_from": "2026-01-01",
+      "valid_to": "2026-12-31",
+      "confidence": 0.8,
+      "tokens": 80,
+      "phi": false
+    }
+  ],
+  "episodes": [
+    {
+      "id": "EP-01",
+      "entities": [
+        "MBR-DEMO-01"
+      ],
+      "text": "A reviewer confirmed CLM-DEMO-07 as paid.",
+      "confidence": 0.9,
+      "tokens": 140,
+      "occurred": "2026-08-02"
+    },
+    {
+      "id": "EP-02",
+      "entities": [
+        "MBR-DEMO-01"
+      ],
+      "text": "No grievance was filed after the notice.",
+      "confidence": 0.84,
+      "tokens": 120,
+      "occurred": "2026-08-04"
+    },
+    {
+      "id": "EP-03",
+      "entities": [
+        "MBR-DEMO-02"
+      ],
+      "text": "Prior auth PA-DEMO-01 was approved.",
+      "confidence": 0.88,
+      "tokens": 140,
+      "occurred": "2026-02-11"
+    },
+    {
+      "id": "EP-04",
+      "entities": [
+        "MBR-DEMO-02"
+      ],
+      "text": "Prior auth PA-DEMO-04 was approved with a limit.",
+      "confidence": 0.86,
+      "tokens": 140,
+      "occurred": "2026-05-19"
+    },
+    {
+      "id": "EP-05",
+      "entities": [
+        "MBR-DEMO-02"
+      ],
+      "text": "Eight claims were summarized for this member.",
+      "confidence": 0.83,
+      "tokens": 130,
+      "occurred": "2026-09-01"
+    },
+    {
+      "id": "EP-06",
+      "entities": [
+        "MBR-DEMO-03"
+      ],
+      "text": "Enrollment moved from PLAN-DEMO-A to PLAN-DEMO-B on 2026-07-01.",
+      "confidence": 0.92,
+      "tokens": 150,
+      "occurred": "2026-07-01"
+    },
+    {
+      "id": "EP-07",
+      "entities": [
+        "MBR-DEMO-03"
+      ],
+      "text": "The March claim used the plan then in force.",
+      "confidence": 0.85,
+      "tokens": 120,
+      "occurred": "2026-03-20"
+    },
+    {
+      "id": "EP-08",
+      "entities": [
+        "MBR-DEMO-04"
+      ],
+      "text": "A diagnosis section was withheld for missing phi:read.",
+      "confidence": 0.9,
+      "tokens": 130,
+      "occurred": "2026-10-12"
+    }
+  ],
+  "policies": [
+    {
+      "id": "POL-SCOPE-CONTEXT",
+      "name": "Context scope",
+      "effect": "allow",
+      "section": "package",
+      "requires": "context:read",
+      "note": "Assembly requires context:read."
+    },
+    {
+      "id": "POL-PHI-REDACT",
+      "name": "PHI redaction",
+      "effect": "redact",
+      "section": "diagnosis",
+      "requires": "phi:read",
+      "note": "Diagnosis text is redacted without phi:read."
+    },
+    {
+      "id": "POL-PHI-DENY",
+      "name": "PHI deny",
+      "effect": "deny",
+      "section": "diagnosis",
+      "requires": "phi:read",
+      "note": "Diagnosis codes are withheld without phi:read."
+    },
+    {
+      "id": "POL-CLAIM-STATUS",
+      "name": "Claim status",
+      "effect": "allow",
+      "section": "claim",
+      "requires": "context:read",
+      "note": "Claim status may be assembled."
+    },
+    {
+      "id": "POL-PLAN-TIME",
+      "name": "Plan in force",
+      "effect": "allow",
+      "section": "plan",
+      "requires": "context:read",
+      "note": "Only the plan valid at the as-of date is kept."
+    },
+    {
+      "id": "POL-AUTH-HISTORY",
+      "name": "Prior auth history",
+      "effect": "allow",
+      "section": "prior_auth",
+      "requires": "context:read",
+      "note": "Prior-auth history may be assembled."
+    }
+  ]
+}
