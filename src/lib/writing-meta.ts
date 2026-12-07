@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { getWritingSeries } from '../data/writing-series';
 
 export type WritingEntry = CollectionEntry<'writing'>;
 export type WritingData = WritingEntry['data'];
@@ -29,4 +30,31 @@ export function writingReadingTime(data: WritingData): string {
 
 export function writingSourceUrl(data: WritingData): string | undefined {
   return data.sourceUrl ?? data.externalUrl;
+}
+
+export function writingSubtitle(data: WritingData): string | undefined {
+  return data.subtitle;
+}
+
+export function writingAuthor(data: WritingData): string | undefined {
+  return data.author;
+}
+
+export function writingSeriesLabel(data: WritingData): string | undefined {
+  if (!data.series || data.seriesPart == null) return undefined;
+  const series = getWritingSeries(data.series);
+  if (!series) return undefined;
+  return `${series.name} · Part ${data.seriesPart}`;
+}
+
+export function writingExternalLabel(url: string): string {
+  let host = '';
+  try {
+    host = new URL(url).hostname.toLowerCase();
+  } catch {
+    return 'Original publication';
+  }
+  if (host === 'medium.com' || host.endsWith('.medium.com')) return 'Published on Medium';
+  if (host === 'substack.com' || host.endsWith('.substack.com')) return 'Published on Substack';
+  return 'Original publication';
 }

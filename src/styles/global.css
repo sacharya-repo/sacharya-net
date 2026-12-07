@@ -131,3 +131,29 @@ summary {
   --tw-prose-th-borders: #262626;
   --tw-prose-td-borders: #262626;
 }
+
+.article-diagram {
+  --diagram-fill: #ffffff;
+  --diagram-soft: #f4f3ef;
+  --diagram-stroke: #d4d4d4;
+  --diagram-text: #171717;
+  --diagram-muted: #525252;
+  --diagram-brass: #a68456;
+  --diagram-line: #a3a3a3;
+}
+
+.dark .article-diagram {
+  --diagram-fill: #09090b;
+  --diagram-soft: #171717;
+  --diagram-stroke: #404040;
+  --diagram-text: #fafafa;
+  --diagram-muted: #a3a3a3;
+  --diagram-brass: #c4a470;
+  --diagram-line: #737373;
+}
+
+.article-diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "sync:medium": "node scripts/sync-medium.mjs",
-    "publish:article": "node scripts/publish-article.mjs"
+    "publish:article": "node scripts/publish-article.mjs",
+    "export:figures": "node scripts/export-article-figures.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

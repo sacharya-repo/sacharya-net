@@ -7,6 +7,7 @@ import {
   writingDescription,
   writingPubDate,
   writingReadingTime,
+  writingSeriesLabel,
 } from '../../lib/writing-meta';
 import { writingTopicForSlug } from '../../lib/writing-topics';
 
@@ -24,6 +25,7 @@ const listItems = posts.map((post) => {
     dateTime: pubDate.toISOString(),
     readingTime: writingReadingTime(post.data),
     topicId: writingTopicForSlug(post.id),
+    seriesLabel: writingSeriesLabel(post.data),
   };
 });
 ---

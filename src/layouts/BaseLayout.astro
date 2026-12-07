@@ -10,6 +10,9 @@ interface Props {
   image?: string;
   publishedTime?: string;
   canonical?: string;
+  articleAuthor?: string;
+  articleTags?: string[];
+  structuredData?: Record<string, unknown>;
 }
 
 const {
@@ -18,6 +21,9 @@ const {
   image = site.ogImage,
   publishedTime,
   canonical: canonicalOverride,
+  articleAuthor,
+  articleTags,
+  structuredData,
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -71,6 +77,17 @@ const pageTitle = title === site.title ? title : `${title} — Shantanu Acharya`
     <meta property="og:locale" content="en_US" />
     {ogType === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === 'article' && articleAuthor && (
+      <meta property="article:author" content={articleAuthor} />
+    )}
+    {ogType === 'article' &&
+      articleTags?.map((tag) => <meta property="article:tag" content={tag} />)}
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')}
+      />
     )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />

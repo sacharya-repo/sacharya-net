@@ -15,6 +15,7 @@ const topicByEssaySlug: Record<string, WritingTopicSlug> = {
   'pragmatic-ontologies-pole-o-enterprise': 'context-ontologies',
   'from-persistent-memory-to-predictive-context': 'healthcare-ai',
   'building-enterprise-agentic-ai-persistent-memory-model-routing': 'model-routing',
+  'beyond-fhir-contextual-intelligence': 'healthcare-ai',
 };
 
 export function writingTopicForSlug(slug: string): WritingTopicSlug {

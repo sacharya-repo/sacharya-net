@@ -1,13 +1,17 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { site } from '../../data/site';
+import { site, socials } from '../../data/site';
+import { getWritingSeries } from '../../data/writing-series';
 import { formatDate } from '../../lib/format';
 import {
+  writingAuthor,
   writingDescription,
+  writingExternalLabel,
   writingPubDate,
   writingReadingTime,
   writingSourceUrl,
+  writingSubtitle,
 } from '../../lib/writing-meta';
 
 export async function getStaticPaths() {
@@ -23,32 +27,101 @@ const { Content } = await render(entry);
 
 const pubDate = writingPubDate(entry.data);
 const publishedTime = pubDate.toISOString();
+const description = writingDescription(entry.data);
+const subtitle = writingSubtitle(entry.data);
+const author = writingAuthor(entry.data);
 const sourceUrl = writingSourceUrl(entry.data);
+const sourceLabel = sourceUrl ? writingExternalLabel(sourceUrl) : undefined;
+const series = entry.data.series ? getWritingSeries(entry.data.series) : undefined;
+if (entry.data.series && !series) {
+  throw new Error(`Unknown writing series "${entry.data.series}" on ${entry.id}.`);
+}
+const seriesHref = series ? `/writing/series/${series.slug}` : undefined;
+const substack = socials.find((item) => item.icon === 'substack' && 'href' in item);
+const showAuthorSubstack = Boolean(series) && sourceLabel !== 'Published on Substack' && Boolean(substack);
 const canonicalUrl =
   entry.data.canonicalUrl?.replace(/\/$/, '') ??
   new URL(`/writing/${entry.id}`, site.url).href.replace(/\/$/, '');
+
+const structuredData: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description,
+  datePublished: publishedTime,
+  author: {
+    '@type': 'Person',
+    name: author ?? site.name,
+    url: site.url,
+  },
+  mainEntityOfPage: canonicalUrl,
+  url: canonicalUrl,
+  image: new URL(site.ogImage, site.url).href,
+  keywords: entry.data.tags.join(', '),
+};
+
+if (subtitle) structuredData.alternativeHeadline = subtitle;
+if (entry.data.category) structuredData.articleSection = entry.data.category;
+if (series && entry.data.seriesPart != null && seriesHref) {
+  structuredData.isPartOf = {
+    '@type': 'CreativeWorkSeries',
+    name: series.name,
+    url: new URL(seriesHref, site.url).href,
+  };
+  structuredData.position = entry.data.seriesPart;
+}
 ---
 
 <BaseLayout
   title={entry.data.title}
-  description={writingDescription(entry.data)}
+  description={description}
   publishedTime={publishedTime}
   canonical={canonicalUrl}
+  articleAuthor={author ?? site.name}
+  articleTags={entry.data.tags}
+  structuredData={structuredData}
 >
   <article class="mx-auto max-w-3xl px-5 pt-16 pb-24 sm:px-6 md:pt-24">
-    <a
-      href="/writing"
-      class="font-mono text-[11px] tracking-[0.16em] text-neutral-500 uppercase hover:text-neutral-950 dark:hover:text-white"
+    <p class="font-mono text-[11px] tracking-[0.16em] text-neutral-500 uppercase">
+      <a href="/writing" class="hover:text-neutral-950 dark:hover:text-white">Writing</a>
+      {
+        series && seriesHref && (
+          <>
+            <span aria-hidden="true"> / </span>
+            <a href={seriesHref} class="hover:text-neutral-950 dark:hover:text-white">
+              {series.name}
+            </a>
+            <span> · Part {entry.data.seriesPart}</span>
+          </>
+        )
+      }
+    </p>
+    {
+      entry.data.category && (
+        <p class="mt-5 font-mono text-[11px] tracking-[0.14em] text-neutral-500 uppercase">
+          {entry.data.category}
+        </p>
+      )
+    }
+    <h1
+      class:list={[
+        'text-4xl leading-[1.08] font-medium tracking-[-0.04em] text-neutral-950 sm:text-5xl dark:text-white',
+        entry.data.category ? 'mt-3' : 'mt-5',
+      ]}
     >
-      Writing
-    </a>
-    <h1 class="mt-5 text-4xl leading-[1.08] font-medium tracking-[-0.04em] text-neutral-950 sm:text-5xl dark:text-white">
       {entry.data.title}
     </h1>
     <p class="mt-6 text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
-      {writingDescription(entry.data)}
+      {subtitle ?? description}
     </p>
     <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-neutral-200 py-4 dark:border-neutral-800">
+      {
+        author && (
+          <span class="text-sm font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">
+            {author}
+          </span>
+        )
+      }
       <time
         datetime={pubDate.toISOString()}
         class="font-mono text-[11px] tracking-[0.12em] text-neutral-500 uppercase"
@@ -59,14 +132,26 @@ const canonicalUrl =
         {writingReadingTime(entry.data)}
       </span>
       {
-        sourceUrl && (
+        sourceUrl && sourceLabel && (
           <a
             href={sourceUrl}
             target="_blank"
             rel="noreferrer"
             class="font-mono text-[11px] tracking-[0.12em] text-neutral-500 uppercase underline decoration-neutral-300 underline-offset-4 hover:text-neutral-950 dark:decoration-neutral-700 dark:hover:text-white"
           >
-            Published on Medium
+            {sourceLabel}
+          </a>
+        )
+      }
+      {
+        showAuthorSubstack && substack && 'href' in substack && (
+          <a
+            href={substack.href}
+            target="_blank"
+            rel="noreferrer"
+            class="font-mono text-[11px] tracking-[0.12em] text-neutral-500 uppercase underline decoration-neutral-300 underline-offset-4 hover:text-neutral-950 dark:decoration-neutral-700 dark:hover:text-white"
+          >
+            Author's Substack
           </a>
         )
       }
@@ -81,9 +166,54 @@ const canonicalUrl =
       </ul>
     </div>
     <div
-      class="prose prose-site prose-neutral dark:prose-invert mt-10 max-w-none prose-headings:font-medium prose-headings:tracking-[-0.03em] prose-a:font-medium prose-a:underline prose-a:decoration-neutral-300 prose-a:underline-offset-4 dark:prose-a:decoration-neutral-700"
+      class="prose prose-site article-prose prose-neutral dark:prose-invert mt-10 max-w-none overflow-x-auto prose-headings:font-medium prose-headings:tracking-[-0.03em] prose-th:text-left prose-a:font-medium prose-a:underline prose-a:decoration-neutral-300 prose-a:underline-offset-4 dark:prose-a:decoration-neutral-700"
     >
       <Content />
     </div>
+    {
+      series && seriesHref && entry.data.seriesPart != null && (
+        <nav aria-label={`${series.name} series`} class="mt-16 border-t border-neutral-200 pt-10 dark:border-neutral-800">
+          <h2 class="font-mono text-[11px] tracking-[0.16em] text-neutral-500 uppercase">In this series</h2>
+          <ol class="mt-6 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+            {series.parts.map((part) => {
+              const current = part.part === entry.data.seriesPart;
+              const href = part.status === 'published' && part.slug ? `/writing/${part.slug}` : undefined;
+              return (
+                <li class="flex flex-col gap-2 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <div>
+                    <p class="font-mono text-[10px] tracking-[0.14em] text-neutral-500 uppercase">
+                      Part {part.part}
+                      {current && <span> · This article</span>}
+                    </p>
+                    {href ? (
+                      <a
+                        href={href}
+                        aria-current={current ? 'page' : undefined}
+                        class="mt-1 block text-base font-medium tracking-[-0.02em] text-neutral-950 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-950 dark:text-white dark:decoration-neutral-700 dark:hover:decoration-white"
+                      >
+                        {part.title}
+                      </a>
+                    ) : (
+                      <p class="mt-1 text-base font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">
+                        {part.title}
+                      </p>
+                    )}
+                  </div>
+                  {part.status === 'forthcoming' && (
+                    <p class="font-mono text-[10px] tracking-[0.14em] text-neutral-500 uppercase">Forthcoming</p>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          <a
+            href={seriesHref}
+            class="mt-6 inline-block text-sm text-neutral-600 underline decoration-neutral-300 underline-offset-4 hover:text-neutral-950 dark:text-neutral-400 dark:decoration-neutral-700 dark:hover:text-white"
+          >
+            Series overview
+          </a>
+        </nav>
+      )
+    }
   </article>
 </BaseLayout>

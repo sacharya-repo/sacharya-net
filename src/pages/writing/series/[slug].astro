@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allWritingSeries } from '../../../data/writing-series';
+import { site } from '../../../data/site';
+import { formatDate } from '../../../lib/format';
+import { writingPubDate, writingReadingTime } from '../../../lib/writing-meta';
+
+export async function getStaticPaths() {
+  return allWritingSeries().map((series) => ({
+    params: { slug: series.slug },
+    props: { series },
+  }));
+}
+
+const { series } = Astro.props;
+const posts = await getCollection('writing');
+const postsById = new Map(posts.map((post) => [post.id, post]));
+
+for (const part of series.parts) {
+  if (part.status !== 'published') continue;
+  const entry = part.slug ? postsById.get(part.slug) : undefined;
+  if (!entry || entry.data.series !== series.slug || entry.data.seriesPart !== part.part) {
+    throw new Error(`Series "${series.slug}" part ${part.part} does not match a published essay.`);
+  }
+}
+
+const canonical = new URL(`/writing/series/${series.slug}`, site.url).href;
+const description = series.description;
+---
+
+<BaseLayout title={series.name} description={description} canonical={canonical}>
+  <div class="mx-auto max-w-6xl px-5 pt-16 pb-24 sm:px-6 md:pt-24">
+    <p class="font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">
+      <a href="/writing" class="hover:text-neutral-950 dark:hover:text-white">Writing</a>
+      <span aria-hidden="true"> / </span>
+      <span>Series</span>
+    </p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-medium tracking-[-0.04em] text-neutral-950 sm:text-5xl dark:text-white">
+      {series.name}
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{description}</p>
+    <p class="mt-4 text-sm font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">{series.author}</p>
+
+    <ol class="mt-12 border-t border-neutral-200 dark:border-neutral-800">
+      {
+        series.parts.map((part) => {
+          const entry = part.status === 'published' && part.slug ? postsById.get(part.slug) : undefined;
+          const pubDate = entry ? writingPubDate(entry.data) : undefined;
+          return (
+            <li class="border-b border-neutral-200 py-6 dark:border-neutral-800">
+              {entry && part.slug ? (
+                <a
+                  href={`/writing/${part.slug}`}
+                  class="group grid gap-3 md:grid-cols-[8.5rem_1fr_auto] md:items-baseline md:gap-8"
+                >
+                  <span class="font-mono text-[11px] tracking-[0.12em] text-neutral-500 uppercase">
+                    Part {part.part}
+                  </span>
+                  <span>
+                    <span class="block text-lg font-medium tracking-[-0.02em] text-neutral-950 group-hover:underline group-hover:decoration-neutral-300 group-hover:underline-offset-4 dark:text-white dark:group-hover:decoration-neutral-700">
+                      {part.title}
+                    </span>
+                    {pubDate && (
+                      <time datetime={pubDate.toISOString()} class="mt-2 block text-sm text-neutral-600 dark:text-neutral-400">
+                        {formatDate(pubDate)}
+                      </time>
+                    )}
+                  </span>
+                  <span class="font-mono text-[11px] tracking-[0.12em] text-neutral-500 uppercase">
+                    {writingReadingTime(entry.data)}
+                  </span>
+                </a>
+              ) : (
+                <div class="grid gap-3 md:grid-cols-[8.5rem_1fr_auto] md:items-baseline md:gap-8">
+                  <span class="font-mono text-[11px] tracking-[0.12em] text-neutral-500 uppercase">
+                    Part {part.part}
+                  </span>
+                  <span class="block text-lg font-medium tracking-[-0.02em] text-neutral-950 dark:text-white">
+                    {part.title}
+                  </span>
+                  <span class="font-mono text-[11px] tracking-[0.12em] text-neutral-500 uppercase">Forthcoming</span>
+                </div>
+              )}
+            </li>
+          );
+        })
+      }
+    </ol>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+      Parts marked forthcoming are planned. They are not published, and they do not have publication dates.
+    </p>
+  </div>
+</BaseLayout>

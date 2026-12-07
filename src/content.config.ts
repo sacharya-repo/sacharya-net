@@ -17,6 +17,11 @@ const writing = defineCollection({
       sourceUrl: z.string().url().optional(),
       externalUrl: z.string().url().optional(),
       canonicalUrl: z.string().url().optional(),
+      subtitle: z.string().min(1).optional(),
+      category: z.string().min(1).optional(),
+      author: z.string().min(1).optional(),
+      series: z.string().min(1).optional(),
+      seriesPart: z.number().int().positive().optional(),
     })
     .refine((data) => Boolean(data.description ?? data.summary), {
       message: 'Writing entries require description or summary.',
@@ -26,6 +31,9 @@ const writing = defineCollection({
     })
     .refine((data) => Boolean(data.readingTime ?? data.readTime), {
       message: 'Writing entries require readingTime or readTime.',
+    })
+    .refine((data) => Boolean(data.series) === (data.seriesPart != null), {
+      message: 'Writing entries must set series and seriesPart together.',
     }),
 });
 

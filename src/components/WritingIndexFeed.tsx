@@ -14,6 +14,7 @@ export type WritingListItem = {
   dateTime: string;
   readingTime: string;
   topicId: WritingTopicSlug;
+  seriesLabel?: string;
 };
 
 const pillBase =
@@ -100,6 +101,11 @@ export default function WritingIndexFeed({
                     {post.dateLabel}
                   </time>
                   <span>
+                    {post.seriesLabel && (
+                      <span className="mb-1.5 block font-mono text-[10px] tracking-[0.14em] text-neutral-500 uppercase">
+                        {post.seriesLabel}
+                      </span>
+                    )}
                     <span className="block text-lg font-medium tracking-[-0.02em] text-neutral-950 group-hover:underline group-hover:decoration-neutral-300 group-hover:underline-offset-4 dark:text-white dark:group-hover:decoration-neutral-700">
                       {post.title}
                     </span>

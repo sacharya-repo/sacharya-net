@@ -6,6 +6,7 @@ import {
   writingDescription,
   writingPubDate,
   writingReadingTime,
+  writingSeriesLabel,
 } from '../lib/writing-meta';
 
 interface Props {
@@ -54,6 +55,7 @@ const {
       {
         posts.map((post, index) => {
           const pubDate = writingPubDate(post.data);
+          const seriesLabel = writingSeriesLabel(post.data);
           return (
           <li>
             <FadeIn client:visible delay={index * 0.04}>
@@ -68,6 +70,11 @@ const {
                   {formatDate(pubDate)}
                 </time>
                 <span>
+                  {seriesLabel && (
+                    <span class="mb-1.5 block font-mono text-[10px] tracking-[0.14em] text-neutral-500 uppercase">
+                      {seriesLabel}
+                    </span>
+                  )}
                   <span class="block text-lg font-medium tracking-[-0.02em] text-neutral-950 group-hover:underline group-hover:decoration-neutral-300 group-hover:underline-offset-4 dark:text-white dark:group-hover:decoration-neutral-700">
                     {post.data.title}
                   </span>
