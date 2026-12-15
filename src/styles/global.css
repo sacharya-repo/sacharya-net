@@ -157,3 +157,7 @@ summary {
   width: 100%;
   height: auto;
 }
+
+.article-prose table {
+  min-width: 42rem;
+}

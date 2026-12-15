@@ -380,3 +380,117 @@ export function renderContextInfrastructure(options = {}) {
     className: options.className,
   });
 }
+
+/**
+ * Shared semantic layer: consumers, governed meaning, and the systems it maps to.
+ * @param {object} [options]
+ */
+export function renderSemanticLayer(options = {}) {
+  const p = paletteOf(options);
+  const title = 'Every consumer reads the same governed meaning';
+  const desc =
+    'Dashboards and BI, FHIR applications, and AI agents via MCP read through one shared semantic layer. Inside the layer: consumption interfaces for SQL and metrics, FHIR, and agent tools; definitions versioned as code; terminology value sets and code mappings; entities relating patient to member and provider to network; context for time, population, purpose and provenance; and policy bindings for consent, minimum necessary and role-based access. The layer maps to EHR, claims, pharmacy, care programs and provider data. Source systems stay where they are.';
+
+  const width = 360;
+  const margin = 8;
+  const cardW = width - margin * 2;
+  let y = margin;
+  let body = '';
+
+  const section = (label) => {
+    body += text(p, {
+      x: margin,
+      y: y + 8,
+      content: label,
+      size: 11,
+      weight: 500,
+      fill: p.brass,
+      family: MONO,
+    });
+    y += 22;
+  };
+
+  const simpleRows = (items, tone = 'default') => {
+    items.forEach((item, index) => {
+      const h = 40;
+      body += card(p, { x: margin, y, w: cardW, h, tone });
+      body += text(p, { x: margin + 16, y: y + h / 2, content: item, size: 14, weight: 500 });
+      y += h;
+      if (index < items.length - 1) y += 8;
+    });
+  };
+
+  const detailCard = (heading, lines, tone = 'default') => {
+    const h = 36 + lines.length * 18;
+    body += card(p, { x: margin, y, w: cardW, h, tone });
+    body += text(p, { x: margin + 16, y: y + 20, content: heading, size: 15, weight: 500 });
+    lines.forEach((line, index) => {
+      body += text(p, {
+        x: margin + 16,
+        y: y + 42 + index * 18,
+        content: line,
+        size: 13,
+        fill: p.muted,
+      });
+    });
+    y += h + 8;
+  };
+
+  const flow = (label) => {
+    y += 4;
+    body += connector(p, width / 2, y, y + 26);
+    body += flowLabel(p, width / 2 + 10, y + 13, label);
+    y += 34;
+  };
+
+  section('Consumers');
+  simpleRows(['Dashboards and BI', 'FHIR applications', 'AI agents via MCP']);
+  flow('read through');
+
+  section('Shared semantic layer');
+  body += text(p, {
+    x: margin,
+    y: y + 6,
+    content: 'One registry, federated domain owners',
+    size: 12,
+    fill: p.muted,
+  });
+  y += 22;
+  detailCard('Consumption interfaces', ['SQL and metrics, FHIR, agent tools']);
+  detailCard('Definitions', ['Metrics and logic, versioned as code']);
+  detailCard('Terminology', ['Value sets and code mappings']);
+  detailCard('Entities', ['Patient to member, provider to network']);
+  detailCard('Context', ['Time, population, purpose, provenance']);
+  detailCard('Policy bindings', ['Consent, minimum necessary, role-based access'], 'foundation');
+  flow('maps to');
+
+  section('Source systems');
+  simpleRows(['EHR', 'Claims', 'Pharmacy', 'Care programs', 'Provider data'], 'foundation');
+  y += 14;
+  body += text(p, {
+    x: margin,
+    y: y + 8,
+    content: 'Systems stay where they are.',
+    size: 12,
+    fill: p.muted,
+  });
+  body += text(p, {
+    x: margin,
+    y: y + 26,
+    content: 'The layer maps to them.',
+    size: 12,
+    fill: p.muted,
+  });
+  y += 40 + margin;
+
+  return svgDocument({
+    viewBox: `0 0 ${width} ${y}`,
+    titleId: options.titleId ?? 'semantic-layer-title',
+    descId: options.descId ?? 'semantic-layer-desc',
+    title,
+    desc,
+    body,
+    standalone: options.standalone,
+    className: options.className,
+  });
+}

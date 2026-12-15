@@ -41,7 +41,8 @@ export const writingSeriesCatalog: Record<string, WritingSeries> = {
       {
         part: 2,
         title: 'The Missing Semantic Layer in Healthcare AI',
-        status: 'forthcoming',
+        status: 'published',
+        slug: 'missing-semantic-layer-healthcare-ai',
       },
       {
         part: 3,

@@ -1,0 +1,176 @@
+---
+title: "The Missing Semantic Layer in Healthcare AI"
+date: 2026-12-15
+summary: "Health enterprises connected their systems but never agreed on what the data means. Why AI agents need a governed semantic layer, and how to design one."
+subtitle: "Designing Shared Context Across a Fragmented Enterprise"
+readTime: "12 min read"
+tags:
+  - Healthcare
+  - Semantic Layer
+  - Interoperability
+  - FHIR
+  - Data Governance
+  - Context Engineering
+  - Agentic AI
+category: Healthcare Enterprise Architecture
+series: healthcare-in-the-agentic-era
+seriesPart: 2
+author: Shantanu Acharya
+canonicalUrl: https://www.sacharya.net/writing/missing-semantic-layer-healthcare-ai
+# Set externalUrl to the Substack article permalink when it exists. Do not invent one.
+---
+
+import SemanticLayerArchitectureDiagram from '../../components/diagrams/SemanticLayerArchitectureDiagram';
+
+## Introduction
+
+Consider a readmission-risk model built by a health system's care management team. On the team's own data it performs well. Nurses trust its scores and use them to decide which recently discharged patients to call first.
+
+Then the model reaches a second department. Finance asks why its 30-day readmission rate is higher than the figure in the hospital's penalty reports. Quality asks whether the patients it scored match the eligible population of the measure they report. Pharmacy points out that the medication list an AI assistant used to draft the discharge summary came from claims, not from the reconciled list. Nobody is wrong. Each team is answering a slightly different question with the same words.
+
+This is how many healthcare AI pilots stall. The model works for the team that built it, and the trouble starts when another department uses its outputs with its own definitions.
+
+The model did not get worse between departments. The meaning around it changed.
+
+This article looks at why that happens and how to fix it. Health enterprises have spent decades connecting systems. They have spent far less effort agreeing on what the connected data *means*, for whom, and under which rules. As AI moves from isolated pilots to agents that read across the enterprise and act on what they find, that gap stops being an analytics nuisance and becomes a safety, cost and trust problem.
+
+The missing piece is a **semantic layer**: shared, governed, machine-readable definitions of the concepts, metrics, relationships and policies that every human and AI consumer relies on.
+
+## Where the last article left off
+
+In [Beyond FHIR: From Healthcare Interoperability to Contextual Intelligence](https://www.sacharya.net/writing/beyond-fhir-contextual-intelligence), I described an Interoperability-to-Intelligence Continuum with five layers: exchange, shared meaning, trusted context, governed action and healthcare outcomes. I argued that FHIR and regulations such as [CMS-0057-F](https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-prior-authorization-final-rule-cms-0057-f), whose API requirements for impacted payers arrive primarily on January 1, 2027, are moving the industry decisively through the first layer.
+
+This article is about the second layer, shared meaning, and why it is the one most enterprises skip. Exchange is visible: you can count APIs and transactions. Context and action are exciting: they are where agents live. Shared meaning sits in between, unglamorous and unowned. Yet every layer above it inherits its weaknesses. An agent cannot apply trusted context to a concept the enterprise has never defined consistently.
+
+## One word, many meanings
+
+Fragmentation in healthcare is usually described as a systems problem: too many EHR instances, claims platforms, care management tools and data warehouses. The deeper fragmentation is semantic. The same term carries different definitions, time windows and inclusion rules depending on who is asking and why.
+
+The table below is illustrative, but anyone who has worked inside a health system or payer will recognize every row.
+
+**Table 1. One concept, three definitions: how departments define the same terms (illustrative)**
+
+| Concept | Clinical operations | Quality and reporting | Finance and payer operations |
+| --- | --- | --- | --- |
+| Readmission | Any unplanned return to the hospital the care team should have prevented | A return within 30 days under a specific measure's inclusion and exclusion rules | A return that triggers a penalty, a bundled payment adjustment or a claims edit |
+| Active patient or member | Seen by the practice in the last 12 to 24 months | In the measure's eligible population for the reporting period | Enrolled with paid premium on a given date |
+| Current medication | What the patient is actually taking, reconciled at the last visit | What was ordered or documented in the period | What was dispensed and paid on a pharmacy claim |
+| Attributed provider | The clinician the patient sees and trusts | The clinician the program's attribution method assigns | The provider of record for payment and network status |
+| Cost of care | Out-of-pocket burden that affects adherence | Total cost of care per member per month | Allowed or paid amount by line of business |
+
+Each definition is correct in its own context. The failure happens at the seams: when a dashboard, a model or an agent consumes a concept without knowing which definition it received.
+
+Humans have historically absorbed this ambiguity. A nurse knows the medication list in the claims feed is not the reconciled list. An analyst knows which readmission logic finance uses. That tacit knowledge lives in people, spreadsheets and SQL buried in reports. **AI agents do not have it.** Give an agent a tool that returns "readmissions" and it will treat the answer as the truth, plausibly and confidently.
+
+As I noted in the last article, plausible is not the same as correct. In a fragmented enterprise, plausible-but-wrong is the default outcome unless meaning is made explicit.
+
+## What a semantic layer is, and is not
+
+A healthcare semantic layer is the governed set of definitions that sits between source systems and every consumer of data, human or machine. It answers four questions for any concept the enterprise cares about:
+
+- **What is it?** The definition, its codes and value sets, and the logic that computes it.
+- **How does it relate to other things?** Patients to members, encounters to claims, providers to organizations and networks.
+- **When does it apply?** The time window, population, line of business or purpose a definition is valid for.
+- **Who may use it, and for what?** Consent, minimum-necessary rules, and which consumers can see or act on it.
+
+The idea is not new. Business intelligence teams have used semantic layers for years to keep metric definitions consistent across dashboards. What is new is the consumer. In January 2026, Snowflake and a group of vendors including dbt Labs, Databricks, Salesforce and Atlan published the first version of the [Open Semantic Interchange](https://www.snowflake.com/en/blog/open-semantic-interchanges-specs-finalized/) specification, explicitly to serve "agentic applications" as well as BI tools. By July 2026 it had entered the Apache Incubator as [Apache Ossie](https://ossie.apache.org/). The broader data industry has concluded that AI needs meaning made explicit.
+
+It helps to be clear about what a healthcare semantic layer is **not**:
+
+- **Not a terminology server.** SNOMED CT, LOINC, RxNorm and ICD-10 are essential building blocks. But a code system tells you what a code means, not which codes make up "our diabetic population for this program."
+- **Not a single enterprise data model.** Attempts to force every system into one canonical model have a long and expensive history. A semantic layer maps to sources; it does not replace them.
+- **Not FHIR.** FHIR standardizes the shape of exchanged resources. Two organizations can exchange perfectly valid FHIR Encounters and still disagree on what counts as an inpatient stay.
+- **Not a data warehouse.** The layer defines and governs meaning. Data can stay where it lives.
+
+In short, standards give us a shared vocabulary. A semantic layer gives the enterprise shared *sentences*: the specific, versioned definitions it has decided to stand behind.
+
+## Designing the layer
+
+A useful healthcare semantic layer has six components. None of them is exotic. What matters is that they are designed together and treated as shared infrastructure rather than rebuilt inside each project.
+
+1. **Concept and metric definitions.** Versioned, code-backed definitions of the things the enterprise measures and reasons about: readmission, attributed member, gap in care, total cost of care. Each has an owner, a version and tests.
+2. **Terminology bindings.** The value sets and code mappings each definition depends on, anchored to standard code systems and kept current as those systems release updates.
+3. **Entities and relationships.** How a patient in the EHR relates to a member in the claims system, how a clinician relates to a practice, a network and a contract. This is where identity resolution lives.
+4. **Context qualifiers.** The time window, population, line of business and purpose a definition is valid for, plus the provenance of the data behind it.
+5. **Policy bindings.** Consent, minimum-necessary rules, sensitive-data segmentation and role-based access, attached to concepts rather than re-implemented in each application.
+6. **Consumption interfaces.** The same definitions served to SQL and BI tools, to FHIR-based applications, and to AI agents as callable tools.
+
+<SemanticLayerArchitectureDiagram />
+
+Four design principles keep these components from collapsing into another monolith.
+
+**Name the difference; do not erase it.** The goal is not one definition of readmission. It is a registry where "readmission, quality measure" and "readmission, care management" both exist, are named distinctly, and declare when each applies. Ambiguity becomes explicit choice.
+
+**Federate ownership, centralize the registry.** Quality owns quality definitions. Pharmacy owns medication reconciliation logic. A central team owns the registry, the standards for how definitions are written, and the tooling. This mirrors the federated context model from the last article.
+
+**Treat definitions as code.** Definitions live in version control, are reviewed like code, are tested against known cases and are deployed through a pipeline. Open formats such as the Open Semantic Interchange YAML specification make this portable across tools.
+
+**Carry provenance with every answer.** Any value the layer returns should say which definition and version produced it, from which sources, as of when. Without this, downstream consumers, especially agents, cannot judge whether an answer fits their purpose.
+
+## Shared context for AI agents
+
+The semantic layer earns its keep when AI agents become its main consumers.
+
+Return to the patient from the last article: discharged after a congestive heart failure admission, with questions about coverage, medication affordability, network status, transportation and follow-up. Imagine three agents working the case: one for the care manager, one for the pharmacy team, one answering the member's benefit questions. Without a shared layer, each agent is wired to its own sources through its own retrieval logic. Each builds its own idea of "current medications", "in-network cardiologist" and "risk of readmission". They will disagree, and the patient will feel the disagreement as conflicting phone calls.
+
+With a semantic layer, the agents call the same governed tools. Open protocols such as the Model Context Protocol (MCP) make this practical: the semantic layer can expose concepts as tools any compliant agent can discover and call. The important design choice is the contract those tools return. An agent should never receive a bare value. It should receive:
+
+- **The value**, such as a list of medications or a risk score.
+- **The definition and version** that produced it, such as "reconciled medication list, v3".
+- **Provenance and freshness**: which systems contributed and as of when.
+- **Applicability**: the population and purpose the definition is valid for.
+- **Policy**: what this consumer is allowed to do with it, including whether it may act or only inform.
+
+This contract does three things for AI safety that prompts alone cannot. It lets an agent detect a mismatch, for example a pharmacy-claims medication list being used for a clinical reconciliation. It gives reviewers an audit trail of which definition an output rested on. And it moves policy out of individual prompts into infrastructure, where it can be governed once and applied everywhere.
+
+This is the practical meaning of "Systems, not prompts". An agent's reliability is bounded by the meaning it is given. Improving the model does not fix an undefined concept.
+
+## Governance: who owns meaning?
+
+The technical design of a semantic layer is the easier half. The harder half is deciding who is accountable for meaning, and most health enterprises have never assigned that job.
+
+The operating model that tends to work has three tiers:
+
+- **A semantic governance council** with clinical, quality, finance, compliance and data leadership. It resolves conflicts between definitions, sets standards and decides which definitions are enterprise-certified.
+- **Domain stewards** who own definitions in their area. The quality team owns measure logic. Pharmacy owns medication reconciliation. Network management owns provider status. Ownership means they approve changes and answer for correctness.
+- **A platform team** that runs the registry, the tooling, the testing pipeline and the interfaces to BI tools and agents.
+
+Two practices separate governance that works from governance on paper. First, **certification levels**: definitions are marked as experimental, team-level or enterprise-certified, and agents that take action may only use certified definitions. Second, **change management tied to consumers**: when a definition changes, the registry knows which dashboards, models and agents depend on it, and those owners are notified before the change ships.
+
+Governance also has a cost. Defining, reviewing and maintaining meaning takes people and time, and the value appears downstream in other teams' budgets. I will return to the economics of context in a later article, because it is where many of these efforts quietly stall.
+
+## Where to start
+
+No enterprise should try to define everything at once. A semantic layer grows one decision at a time. A pragmatic sequence:
+
+1. **Pick one high-value decision, not one domain.** Post-discharge follow-up for heart failure patients is a good candidate: it crosses clinical, pharmacy, benefits and network data, and it has clear outcomes.
+2. **Inventory the concepts that decision depends on.** For each one, find every definition already in use across reports, models and applications. Expect to find several.
+3. **Name and certify the definitions.** Keep the legitimate variants, name them distinctly, document when each applies, and assign a steward.
+4. **Write them as code with provenance.** Put definitions in version control, add tests, and make every output carry its definition, version and sources.
+5. **Serve them to both humans and agents.** Expose the same definitions to the BI layer and as agent tools, so dashboards and AI give the same answer.
+6. **Measure outcomes, not artifacts.** Track whether coordination got faster, whether conflicting answers declined and whether patients had fewer gaps. Do not measure success by the number of definitions in the registry.
+7. **Expand along the decision graph.** The next use case will reuse most of the first one's concepts. That reuse is the return on the investment.
+
+## Closing thoughts
+
+Healthcare has invested heavily in moving data. Regulations and standards will keep pushing that investment forward, and they should. But the next constraint on healthcare AI is not access to data. It is agreement on what the data means, for which purpose, under which rules.
+
+A semantic layer is how an enterprise writes that agreement down in a form machines can use. It is not glamorous, and its value shows up in other people's projects. It is also the difference between AI that produces plausible answers and AI that produces answers the enterprise is prepared to stand behind.
+
+In the next article in the *Healthcare in the Agentic Era* series, I will ask whether AI agents, built on shared meaning and trusted context, can actually bend the cost-of-care curve.
+
+## References
+
+1. [Beyond FHIR: From Healthcare Interoperability to Contextual Intelligence](https://www.sacharya.net/writing/beyond-fhir-contextual-intelligence), Healthcare in the Agentic Era, Part 1, December 2026
+2. [CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F)](https://www.cms.gov/priorities/burden-reduction/overview/interoperability/policies-regulations/cms-interoperability-prior-authorization-final-rule-cms-0057-f), Centers for Medicare & Medicaid Services
+3. [Open Semantic Interchange specification announcement](https://www.snowflake.com/en/blog/open-semantic-interchanges-specs-finalized/), Snowflake, January 2026
+4. [Apache Ossie (incubating)](https://ossie.apache.org/), Apache Software Foundation
+
+## Related reading
+
+- [Beyond Vector Search: Why Enterprise Agents Need a Semantic Context Layer](https://www.sacharya.net/writing/beyond-vector-rag-semantic-context-layers)
+- [MCP Is Not a Governance Layer: Securing Tool-Calling Agents in Regulated Enterprises](https://www.sacharya.net/writing/mcp-is-not-a-governance-layer)
+
+---
+
+*The perspectives expressed in this article are my own and do not necessarily represent those of my employer or its clients. The healthcare scenarios are hypothetical and meant to illustrate architectural considerations.*
